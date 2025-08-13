@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id" class="h-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Pembelajaran - Kelas</title>
+  
+  <!-- CSS Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <style>
+    :root {
+      /* Primary Color Palette */
+      --azure: #E6F4FA;
+      --toska: #40E0D0;
+      --teal:  #006D6D;
+      --gold-brown:  #996515;
+      --science: #2962FF;
+      --light-science: #E3F2FD;
+      
+      /* deep Colors */
+      --azure-deep: #5A9EC4;
+      --toska-deep: #2AB3A6;
+      --teal-deep:  #004C4C;  
+      
+      /* gradient */
+      --hard-lin: linear-gradient(140deg, #2AB3A6, #004C4C);
+      --hard-rad: radial-gradient(circle, #2AB3A6, #004C4C);
+      
+      /* Neutral Colors */
+      --dark: #1e1e24;
+      --gray-dark: #424242;
+      --gray: #757575;
+      --gray-light: #bdbdbd;
+      --light: #f8f9fa;
+      
+      /* Text Colors */
+      --text-primary: rgba(0, 0, 0, 0.87);
+      --text-secondary: rgba(0, 0, 0, 0.6);
+      --text-disabled: rgba(0, 0, 0, 0.38);
+      --text-white: #ffffff;
+    }
+    
+    /* Base Styles */
+    html, body {
+      height: 100%;
+      color: var(--azure-deep);
+    }
+    
+    /* Layout Styles */
+    .main-content {
+      height: calc(100vh - 56px);
+      overflow-y: auto;
+      background: var(--azure);
+      padding: 20px;
+    }
+    
+    .sidebar {
+      background: linear-gradient(270deg, #2AB3A6, #004C4C);
+      height: calc(100vh - 56px);
+      position: fixed;
+      width: 16.666667%;
+    }
+    
+    .navbar {
+      background: var(--hard-rad);
+    }
+    
+    /* Flip Card Styles */
+    .flip-card {
+      perspective: 1000px;
+      height: 100%;
+      min-height: 200px;
+      margin-bottom: 1.5rem;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 0.75rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Mobile tap support */
+    @media (max-width: 768px) {
+      .flip-card.active .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+    }
+
+    /* Additional Styles */
+    .icon-lg {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+    }
+    .bg-science-gradient {
+      background: linear-gradient(135deg, var(--science) 0%, #00B0FF 100%);
+    }
+    .bg-science {
+      background-color: var(--science);
+    }
+    .text-science {
+      color: var(--science);
+    }
+    .bg-light-science {
+      background-color: var(--light-science);
+    }
+    .bg-white-20 {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    .btn-light {
+      background-color: rgba(255, 255, 255, 0.9);
+      transition: all 0.3s ease;
+    }
+    .btn-light:hover {
+      background-color: white;
+      transform: translateY(-2px);
+    }
+    
+    /* Subject Colors */
+    .bg-math-gradient {
+      background: linear-gradient(135deg, #FF5252 0%, #FF8A80 100%);
+    }
+    .bg-math {
+      background-color: #FF5252;
+    }
+    .text-math {
+      color: #FF5252;
+    }
+    .bg-light-math {
+      background-color: #FFEBEE;
+    }
+    
+    .bg-biology-gradient {
+      background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+    }
+    .bg-biology {
+      background-color: #4CAF50;
+    }
+    .text-biology {
+      color: #4CAF50;
+    }
+    .bg-light-biology {
+      background-color: #E8F5E9;
+    }
+    
+    .bg-chemistry-gradient {
+      background: linear-gradient(135deg, #9C27B0 0%, #CE93D8 100%);
+    }
+    .bg-chemistry {
+      background-color: #9C27B0;
+    }
+    .text-chemistry {
+      color: #9C27B0;
+    }
+    .bg-light-chemistry {
+      background-color: #F3E5F5;
+    }
+    
+    .bg-indonesian-gradient {
+      background: linear-gradient(135deg, #FF9800 0%, #FFCC80 100%);
+    }
+    .bg-indonesian {
+      background-color: #FF9800;
+    }
+    .text-indonesian {
+      color: #FF9800;
+    }
+    .bg-light-indonesian {
+      background-color: #FFF3E0;
+    }
+    
+    /* Navigation */
+    .nav-link.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 0.5rem;
+    }
+    
+    .nav-link {
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+      color: var(--text-white);
+    }
+    
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--text-white);
+      transform: translateY(-4px);
+    }
+    
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      height: 56px;
+    }
+    
+    .bottom-nav a {
+      color: var(--text-white);
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    
+    .bottom-nav a:hover, .bottom-nav a.active {
+      opacity: 1;
+    }
+    
+    /* Content adjustment */
+    .content-wrapper {
+      margin-left: 16.666667%;
+      width: 83.333333%;
+    }
+    
+    @media (max-width: 767.98px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+      .content-wrapper {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="d-flex flex-column h-100">
+  <!-- Top Navigation Bar -->
+  <nav class="navbar navbar-expand navbar-dark fixed-top shadow-sm">
+    <div class="container-fluid">
+      <button class="btn btn-link d-md-none text-white" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+        <i class="fas fa-bars fs-4"></i>
+      </button>
+      
+      <a class="navbar-brand fw-bold ms-2" href="index.html">
+        <i class="fas fa-graduation-cap me-2"></i>LMS RTC
+      </a>
+      
+      <div class="d-flex align-items-center ms-auto">
+        <button class="btn btn-link text-white me-2">
+          <i class="fas fa-bell fs-4"></i>
+        </button>
+        <div class="dropdown">
+          <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+            <div class="me-2 d-none d-md-block text-end">
+              <div class="fw-semibold">John Doe</div>
+              <small class="text-white-60">Mahasiswa</small>
+            </div>
+            <div class="rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+              <i class="fas fa-user"></i>
+            </div>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profil</a></li>
+            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Pengaturan</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Keluar</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <div class="container-fluid flex-grow-1" style="margin-top: 56px;">
+    <div class="row h-100">
+      <!-- Sidebar -->
+      <aside class="col-md-2 d-none d-md-block p-0 sidebar">
+        <div class="p-3 h-100 d-flex flex-column">
+          <ul class="nav flex-column flex-grow-1">
+            <li class="nav-item mb-2">
+              <a class="nav-link" href="index.html">
+                <i class="fas fa-tachometer-alt me-2"></i>Beranda
+              </a>
+            </li>
+
+            <li class="nav-item mt-3 mb-1">
+              <span class="text-white-60 small fw-bold">PEMBELAJARAN</span>
+            </li>
+            <li class="nav-item mb-2">
+              <a class="nav-link active" href="kelas.html">
+                <i class="fas fa-book me-2"></i>Kelas Saya
+              </a>
+            </li>
+            <li class="nav-item mb-2">
+              <a class="nav-link" href="#">
+                <i class="fas fa-calendar me-2"></i>Kalender
+              </a>
+            </li>
+            <li class="nav-item mb-2">
+              <a class="nav-link" href="#">
+                <i class="fas fa-tasks me-2"></i>Tugas
+              </a>
+            </li>
+
+            <li class="nav-item mt-3 mb-1">
+              <span class="text-white-60 small fw-bold">DUKUNGAN</span>
+            </li>
+            <li class="nav-item mb-2">
+              <a class="nav-link" data-bs-toggle="collapse" href="#konselingCollapse">
+                <i class="bi bi-chat-square-heart-fill me-2"></i>Konseling
+                <i class="fas fa-chevron-down float-end pt-1"></i>
+              </a>
+              <div class="collapse" id="konselingCollapse">
+                <ul class="nav flex-column ps-4">
+                  <li class="nav-item"><a class="nav-link" href="#">Jadwal</a></li>
+                  <li class="nav-item"><a class="nav-link" href="#">Sesi</a></li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item mt-auto mb-1">
+              <span class="text-white-60 small fw-bold">AKUN</span>
+            </li>
+            <li class="nav-item mb-2">
+              <a class="nav-link" href="#"><i class="fas fa-cog me-2"></i>Pengaturan</a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+      
+      <!-- Main Content -->
+      <div class="col-md-10 ms-sm-auto px-md-4 main-content">
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+          <h1 class="h2 fw-bold text-teal">Daftar Kelas</h1>
+        </div>
+        
+        <!-- Classes Grid -->
+        <div class="row g-4">
+          <!-- Physics Class -->
+          <div class="col-md-6 col-lg-4 col-xl-3">
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <!-- FRONT SIDE -->
+                <div class="flip-card-front bg-white rounded-4 shadow-sm p-4 d-flex flex-column justify-content-center text-center">
+                  <div class="icon-lg bg-science-gradient text-white rounded-circle mx-auto mb-3">
+                    <i class="fas fa-atom"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2">Fisika Dasar</h5>
+                  <span class="badge bg-light-science text-science rounded-pill mx-auto small">XI IPA</span>
+                </div>
+                
+                <!-- BACK SIDE -->
+                <div class="flip-card-back bg-science text-white rounded-4 p-4 d-flex flex-column">
+                  <div>
+                    <h5 class="fw-bold mb-3">Fisika Dasar</h5>
+                    <p class="small opacity-85 mb-2">
+                      <i class="fas fa-graduation-cap me-2"></i>
+                      Kelas XI IPA - Semester 2
+                    </p>
+                  </div>
+                  
+                  <div class="mt-auto">
+                    <div class="d-flex align-items-center mb-3">
+                      <div class="avatar avatar-sm bg-white-20 text-white rounded-circle me-2">
+                        <i class="fas fa-user-tie"></i>
+                      </div>
+                      <small>Bu Ani Wijaya</small>
+                    </div>
+                    
+                    <a href="kelas-fisika.html" class="btn btn-light btn-sm w-100 py-2 d-flex align-items-center justify-content-center">
+                      <i class="fas fa-book-open me-2"></i>
+                      Lihat Materi
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Math Class -->
+          <div class="col-md-6 col-lg-4 col-xl-3">
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <!-- FRONT SIDE -->
+                <div class="flip-card-front bg-white rounded-4 shadow-sm p-4 d-flex flex-column justify-content-center text-center">
+                  <div class="icon-lg bg-math-gradient text-white rounded-circle mx-auto mb-3">
+                    <i class="fas fa-square-root-alt"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2">Matematika</h5>
+                  <span class="badge bg-light-math text-math rounded-pill mx-auto small">XI IPA</span>
+                </div>
+                
+                <!-- BACK SIDE -->
+                <div class="flip-card-back bg-math text-white rounded-4 p-4 d-flex flex-column">
+                  <div>
+                    <h5 class="fw-bold mb-3">Matematika</h5>
+                    <p class="small opacity-85 mb-2">
+                      <i class="fas fa-graduation-cap me-2"></i>
+                      Kelas XI IPA - Semester 2
+                    </p>
+                  </div>
+                  
+                  <div class="mt-auto">
+                    <div class="d-flex align-items-center mb-3">
+                      <div class="avatar avatar-sm bg-white-20 text-white rounded-circle me-2">
+                        <i class="fas fa-user-tie"></i>
+                      </div>
+                      <small>Pak Budi Santoso</small>
+                    </div>
+                    
+                    <a href="kelas-matematika.html" class="btn btn-light btn-sm w-100 py-2 d-flex align-items-center justify-content-center">
+                      <i class="fas fa-book-open me-2"></i>
+                      Lihat Materi
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Biology Class -->
+          <div class="col-md-6 col-lg-4 col-xl-3">
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <!-- FRONT SIDE -->
+                <div class="flip-card-front bg-white rounded-4 shadow-sm p-4 d-flex flex-column justify-content-center text-center">
+                  <div class="icon-lg bg-biology-gradient text-white rounded-circle mx-auto mb-3">
+                    <i class="fas fa-dna"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2">Biologi</h5>
+                  <span class="badge bg-light-biology text-biology rounded-pill mx-auto small">XI IPA</span>
+                </div>
+                
+                <!-- BACK SIDE -->
+                <div class="flip-card-back bg-biology text-white rounded-4 p-4 d-flex flex-column">
+                  <div>
+                    <h5 class="fw-bold mb-3">Biologi</h5>
+                    <p class="small opacity-85 mb-2">
+                      <i class="fas fa-graduation-cap me-2"></i>
+                      Kelas XI IPA - Semester 2
+                    </p>
+                  </div>
+                  
+                  <div class="mt-auto">
+                    <div class="d-flex align-items-center mb-3">
+                      <div class="avatar avatar-sm bg-white-20 text-white rounded-circle me-2">
+                        <i class="fas fa-user-tie"></i>
+                      </div>
+                      <small>Bu Citra Dewi</small>
+                    </div>
+                    
+                    <a href="kelas-biologi.html" class="btn btn-light btn-sm w-100 py-2 d-flex align-items-center justify-content-center">
+                      <i class="fas fa-book-open me-2"></i>
+                      Lihat Materi
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Chemistry Class -->
+          <div class="col-md-6 col-lg-4 col-xl-3">
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <!-- FRONT SIDE -->
+                <div class="flip-card-front bg-white rounded-4 shadow-sm p-4 d-flex flex-column justify-content-center text-center">
+                  <div class="icon-lg bg-chemistry-gradient text-white rounded-circle mx-auto mb-3">
+                    <i class="fas fa-flask"></i>
+                  </div>
+                  <h5 class="fw-bold mb-2">Kimia</h5>
+                  <span class="badge bg-light-chemistry text-chemistry rounded-pill mx-auto small">XI IPA</span>
+                </div>
+                
+                <!-- BACK SIDE -->
+                <div class="flip-card-back bg-chemistry text-white rounded-4 p-4 d-flex flex-column">
+                  <div>
+                    <h5 class="fw-bold mb-3">Kimia</h5>
+                    <p class="small opacity-85 mb-2">
+                      <i class="fas fa-graduation-cap me-2"></i>
+                      Kelas XI IPA - Semester 2
+                    </p>
+                  </div>
+                  
+                  <div class="mt-auto">
+                    <div class="d-flex align-items-center mb-3">
+                      <div class="avatar avatar-sm bg-white-20 text-white rounded-circle me-2">
+                        <i class="fas fa-user-tie"></i>
+                      </div>
+                      <small>Pak Dedi Kurniawan</small>
+                    </div>
+                    
+                    <a href="kelas-kimia.html" class="btn btn-light btn-sm w-100 py-2 d-flex align-items-center justify-content-center">
+                      <i class="fas fa-book-open me-2"></i>
+                      Lihat Materi
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="d-md-none fixed-bottom navbar-dark bg-primary shadow-lg">
+    <div class="navbar d-flex justify-content-around py-2 bottom-nav">
+      <a href="index.html" class="text-center"><i class="fas fa-home fs-4"></i></a>
+      <a href="kelas.html" class="text-center active"><i class="fas fa-book fs-4"></i></a>
+      <a href="#" class="text-center"><i class="bi bi-laptop fs-4"></i></a>
+      <a href="#" class="text-center"><i class="fas fa-users fs-4"></i></a>
+      <a href="#" class="text-center"><i class="bi bi-chat-square-heart-fill fs-4"></i></a>
+    </div>
+  </nav>
+
+  <!-- JavaScript Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Mobile tap support for flip cards
+    document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', function() {
+        if (window.innerWidth <= 768) {
+          this.classList.toggle('active');
+        }
+      });
+    });
+
+    // Simple search functionality
+    document.querySelector('.search-bar input').addEventListener('input', function(e) {
+      const searchTerm = e.target.value.toLowerCase();
+      const cards = document.querySelectorAll('.flip-card');
+      let visibleCount = 0;
+      
+      cards.forEach(card => {
+        const title = card.querySelector('h5').textContent.toLowerCase();
+        if (title.includes(searchTerm)) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      
+      document.getElementById('empty-state').style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>
